@@ -1,0 +1,48 @@
+# Configuração local e credenciais
+.env
+.env.*
+!.env.example
+.aws/
+.config/gcloud/
+.gcloud/
+.secrets/
+credentials/
+secrets/
+*credentials*.json
+*service-account*.json
+application_default_credentials.json
+*.pem
+*.key
+*.p12
+
+# Python e ferramentas
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dados e saídas volumosas: disponibilizar artefatos pela release
+/data/*
+!/data/README.md
+/artifacts/
+/outputs/
+/tmp/
+/work/
+/POSTECH - IAST - Tech Challenge - Fase 2.pdf
+*.parquet
+*.avro
+*.mp4
+*.mov
+*.zip
+
