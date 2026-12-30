@@ -71,7 +71,7 @@ Matheus forneceu o link de `basedosdados.br_inep_avaliacao_alfabetizacao.uf`, co
 | Alertas | Cloud Monitoring e canal de notificação de Matheus | Disparar falha controlada e medir tempo de recebimento |
 | Apoio ao deploy | Artifact Registry e Cloud Build quando necessários | Incluir armazenamento de imagens e builds na apuração de custo |
 
-SQL fará as transformações principais; o código de apoio será pequeno. Na preparação de T02 foi encontrado e executado um runtime Python 3.13.7 já utilizado localmente na Fase 1. Ainda é necessário preparar o ambiente isolado da Fase 2 e conferir Git e CLI do GCP; o comando `python` do PATH não é funcional neste ambiente.
+SQL fará as transformações principais; o código de apoio será pequeno. T02 foi concluída em 30/12/2026: `.venv` isolada com Python 3.13.7, Git 2.56.1.windows.2 e Google Cloud CLI 596.0.2 verificados, pasta local conectada ao histórico `main`, dependências fixadas e configuração de exemplo preparada. Matheus concluiu o login Google; T03 aguarda confirmação do projeto e permissão `serviceusage.services.use` após a primeira tentativa ter sido recusada pela API. Ver [ambiente](../docs/AMBIENTE.md), [evidência local](../evidencias/ambiente_local.json) e [tentativa de inventário](../evidencias/inventario_fonte.json).
 
 ```mermaid
 flowchart TD
@@ -220,7 +220,7 @@ Matheus realiza login, habilita billing conforme o limite definido, configura se
 
 Decisão registrada em 30/12/2026: todos os materiais de entrega serão encontrados a partir do repositório GitHub da Fase 2. A execução técnica da pipeline permanece no GCP, conforme o requisito de execução real em nuvem do PDF.
 
-- Repositório **público criado em 30/12/2026**: [matheuslima-code/tech-challenge-fase2-alfabetizacao](https://github.com/matheuslima-code/tech-challenge-fase2-alfabetizacao), branch `main`. Os avaliadores acessarão o repositório por link público, sem login ou convite. A preparação completa do ambiente de execução continua em T02.
+- Repositório **público criado em 30/12/2026**: [matheuslima-code/tech-challenge-fase2-alfabetizacao](https://github.com/matheuslima-code/tech-challenge-fase2-alfabetizacao), branch `main`. Os avaliadores acessarão o repositório por link público, sem login ou convite. A preparação local T02 e o login Google foram concluídos; T03 aguarda definição do projeto de trabalho e ajuste de permissão de consumo/quota.
 - Versionar código, SQL, dependências, configuração de exemplo, plano, decisões, custos, roteiro e evidências pequenas. O README será o índice com instruções de reprodução e links para cada critério de avaliação.
 - Em T25, preservar a Gold oficial também como artefato de entrega da release, com esquema, contagem, checksum e instrução de obtenção; manter a cópia de trabalho no GCP para a Fase 3. Dimensionar os arquivos antes de publicar.
 - Em T32, anexar o vídeo executivo ao pacote de release e inserir no README um link direto, testado, para o arquivo. A release pode permanecer em rascunho durante a preparação; o teste final de acesso ocorre após a publicação.
@@ -294,4 +294,4 @@ Checklist de entrega:
 - [x] Prazo de 19/01/2027 às 23:59 informado por Matheus.
 - [ ] Fuso de referência e eventual registro institucional do link foram conferidos e o comprovante, quando exigido, foi guardado.
 
-Primeira sessão: executar T01 e T02. A sessão seguinte começa pelo inventário T03, sem implementar transformações antes de conhecer os esquemas reais.
+Situação em 30/12/2026: T02 e login Google concluídos; T01 tem a conferência administrativa do fuso e eventual registro institucional do link ainda pendente. Próximo passo técnico: confirmar o projeto de execução e resolver a permissão de consumo/quota para liberar T03, sem implementar transformações antes de conhecer os esquemas reais.

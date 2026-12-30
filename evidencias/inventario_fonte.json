@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "inventariado_em_utc": "2026-12-30T18:03:16.528507+00:00",
+  "projeto_cliente": "feisty-reef-515514-g2",
+  "dataset_fonte": "basedosdados.br_inep_avaliacao_alfabetizacao",
+  "localizacao_dataset": null,
+  "tabelas_listadas": [],
+  "tabelas_esperadas": [
+    "alunos",
+    "municipio",
+    "uf",
+    "meta_alfabetizacao_brasil",
+    "meta_alfabetizacao_uf",
+    "meta_alfabetizacao_municipio",
+    "dicionario"
+  ],
+  "metadados_completos": false,
+  "consultas_sql_executadas": 0,
+  "linhas_de_dados_lidas": 0,
+  "anos_cobertura_chaves_codigos": "pendente_de_perfilamento",
+  "tabelas": [],
+  "erros": [
+    {
+      "recurso": "basedosdados.br_inep_avaliacao_alfabetizacao",
+      "tipo_erro": "Forbidden",
+      "permissao_requerida": "serviceusage.services.use",
+      "papel_recomendado_pela_api": "roles/serviceusage.serviceUsageConsumer"
+    }
+  ]
+}

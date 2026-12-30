@@ -5,6 +5,8 @@
 .aws/
 .config/gcloud/
 .gcloud/
+.local/
+.tools/
 .secrets/
 credentials/
 secrets/

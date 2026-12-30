@@ -25,15 +25,25 @@ Premissas confirmadas em 30/12/2026: execução individual, disponibilidade de 3
 | [src/](src/) | Código da pipeline, a implementar |
 | [sql/](sql/) | Consultas Bronze, Silver e Gold, a implementar |
 | [tests/](tests/) | Testes essenciais, a implementar |
-| [scripts/](scripts/) | Scripts de execução e deploy, a implementar |
-| [evidencias/](evidencias/) | Registros verificáveis das execuções, a produzir |
+| [scripts/](scripts/) | Preparação e verificação do ambiente; execução/deploy da pipeline a implementar |
+| [evidencias/](evidencias/) | Evidência do ambiente local e futuros registros de execução da pipeline |
 | [data/](data/) | Orientação sobre armazenamento e artefatos de dados |
 
 ## Configuração inicial
 
-O arquivo [.env.example](.env.example) documenta os identificadores conhecidos e as configurações pendentes. Antes da implementação, preparar Python, Git e CLI do Google Cloud, autenticar a conta e conferir permissões, billing e localização dos dados.
+O ambiente local foi preparado com Python isolado, Git, CLI Google Cloud e dependências fixadas em [requirements.txt](requirements.txt). As versões e os passos para outro clone estão em [docs/AMBIENTE.md](docs/AMBIENTE.md). O arquivo [.env.example](.env.example) documenta os identificadores conhecidos e as configurações pendentes.
 
-Os comandos de instalação e execução serão documentados à medida que forem implementados e verificados. O projeto ainda não contém uma pipeline executável.
+No PowerShell, a partir da raiz do projeto:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+. .\scripts\ativar_ambiente.ps1
+python scripts/verificar_ambiente.py
+```
+
+O login Google foi concluído, e as credenciais ADC foram carregadas. O primeiro acesso BigQuery foi bloqueado por falta de `serviceusage.services.use` no projeto de execução informado. Precisamos confirmar o projeto de trabalho e ajustar essa permissão antes de concluir o inventário; billing e localização dos dados continuam pendentes. A [evidência local](evidencias/ambiente_local.json) distingue ambiente preparado de acesso cloud autorizado.
+
+O projeto já contém scripts de ativação, autenticação e verificação do ambiente. Os comandos da pipeline serão documentados à medida que forem implementados e verificados; a pipeline ainda não está implementada.
 
 ## Entrega final planejada
 

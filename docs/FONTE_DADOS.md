@@ -16,9 +16,9 @@ O projeto selecionado no console será a referência inicial para configurar a e
 
 ## Situação da verificação
 
-O acesso ao endereço do console pela ferramenta de navegação não foi possível nesta sessão. Os identificadores acima foram obtidos do link enviado por Matheus. Não foram consultados esquemas, metadados, amostras ou contagens, e nenhum job BigQuery foi executado nesta preparação.
+O acesso ao endereço do console pela ferramenta de navegação não foi possível. Depois da preparação do ambiente, Matheus concluiu o login Google, e a leitura de metadados foi tentada pela API BigQuery. A API recusou a chamada por falta de `serviceusage.services.use` no projeto consumidor `feisty-reef-515514-g2`. Os identificadores da fonte continuam baseados no link enviado por Matheus; esquemas, amostras e contagens ainda não foram obtidos, e nenhum job BigQuery foi executado.
 
-T03 permanece pendente: verificar permissões de leitura, localização do dataset, esquemas reais, anos disponíveis, cobertura e estimativas de volume antes das transformações.
+T03 está bloqueada até confirmar o projeto de execução e resolver a permissão de consumo/quota. Em seguida, verificar permissões de leitura, localização do dataset, esquemas reais, anos disponíveis, cobertura e estimativas de volume antes das transformações. Ver o diagnóstico em [AMBIENTE.md](AMBIENTE.md).
 
 ## Inventário previsto em T03
 

@@ -5,7 +5,7 @@
 - Responsável: Matheus, conta `matheuslima-code`.
 - Branch principal: `main`.
 - Criado em: 30/12/2026.
-- Estado inicial: planejamento, documentação da fonte e estrutura de desenvolvimento. A pipeline será implementada nas próximas tarefas.
+- Estado atual: planejamento, documentação da fonte, estrutura de desenvolvimento e ambiente local preparado. A pipeline será implementada nas próximas tarefas.
 
 ## Desenvolvimento
 
@@ -16,7 +16,7 @@ git clone https://github.com/matheuslima-code/tech-challenge-fase2-alfabetizacao
 cd tech-challenge-fase2-alfabetizacao
 ```
 
-O comando acima obtém os arquivos do projeto. Instalação de dependências e execução da pipeline serão documentadas após a implementação e validação.
+O comando acima obtém os arquivos do projeto. A instalação das dependências está descrita em [AMBIENTE.md](AMBIENTE.md). A execução da pipeline será documentada após a implementação e validação.
 
 ## Entrega final
 

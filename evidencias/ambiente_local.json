@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "verificado_em_utc": "2026-12-30T18:00:51.035418+00:00",
+  "ambiente_local_pronto": true,
+  "autenticacao_gcp": "adc_carregavel_acesso_nao_testado",
+  "consultas_bigquery_executadas": 0,
+  "checks": [
+    {
+      "nome": "python",
+      "status": "ok",
+      "evidencia": "3.13.7"
+    },
+    {
+      "nome": "ambiente_isolado",
+      "status": "ok",
+      "evidencia": true
+    },
+    {
+      "nome": "google-cloud-bigquery",
+      "status": "ok",
+      "evidencia": "3.47.2"
+    },
+    {
+      "nome": "python-dotenv",
+      "status": "ok",
+      "evidencia": "1.2.5"
+    },
+    {
+      "nome": "configuracao",
+      "status": "ok",
+      "evidencia": {
+        "projeto_execucao": "feisty-reef-515514-g2",
+        "projeto_fonte": "basedosdados",
+        "dataset_fonte": "br_inep_avaliacao_alfabetizacao"
+      }
+    },
+    {
+      "nome": "git",
+      "status": "ok",
+      "evidencia": "git version 2.56.1.windows.2"
+    },
+    {
+      "nome": "gcloud",
+      "status": "ok",
+      "evidencia": "Google Cloud SDK 596.0.2"
+    },
+    {
+      "nome": "versoes_fixadas",
+      "status": "ok",
+      "evidencia": []
+    },
+    {
+      "nome": "credenciais_adc",
+      "status": "ok",
+      "evidencia": "carregaveis"
+    }
+  ]
+}
