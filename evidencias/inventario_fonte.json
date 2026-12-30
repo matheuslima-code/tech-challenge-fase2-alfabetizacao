@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
-  "inventariado_em_utc": "2026-12-30T18:03:16.528507+00:00",
-  "projeto_cliente": "feisty-reef-515514-g2",
+  "inventariado_em_utc": "2026-12-30T18:11:58.153620+00:00",
+  "projeto_cliente": "tc-alfabetizacao-f2-3665b2",
   "dataset_fonte": "basedosdados.br_inep_avaliacao_alfabetizacao",
-  "localizacao_dataset": null,
-  "tabelas_listadas": [],
+  "localizacao_dataset": "US",
+  "tabelas_listadas": [
+    "alunos",
+    "dicionario",
+    "meta_alfabetizacao_brasil",
+    "meta_alfabetizacao_municipio",
+    "meta_alfabetizacao_uf",
+    "municipio",
+    "uf"
+  ],
   "tabelas_esperadas": [
     "alunos",
     "municipio",
@@ -14,17 +22,607 @@
     "meta_alfabetizacao_municipio",
     "dicionario"
   ],
-  "metadados_completos": false,
+  "metadados_completos": true,
   "consultas_sql_executadas": 0,
   "linhas_de_dados_lidas": 0,
   "anos_cobertura_chaves_codigos": "pendente_de_perfilamento",
-  "tabelas": [],
-  "erros": [
+  "tabelas": [
     {
-      "recurso": "basedosdados.br_inep_avaliacao_alfabetizacao",
-      "tipo_erro": "Forbidden",
-      "permissao_requerida": "serviceusage.services.use",
-      "papel_recomendado_pela_api": "roles/serviceusage.serviceUsageConsumer"
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.alunos",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 6090791,
+      "bytes_logicos_metadados": 423435976,
+      "criada_em": "2026-12-08T00:52:29.265000+00:00",
+      "modificada_em": "2026-12-08T00:52:31.704000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "ano",
+          "type": "INTEGER",
+          "description": "Ano de aplicação da avaliação estadual",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "id_municipio",
+          "type": "STRING",
+          "description": "ID Município de 7 dígitos",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "id_escola",
+          "type": "STRING",
+          "description": "Máscara do códigoo da escola (códigos fictícios)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "id_aluno",
+          "type": "STRING",
+          "description": "Código do aluno",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "caderno",
+          "type": "STRING",
+          "description": "Código do caderno atribuído ao aluno na prova de língua portuguesa",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "serie",
+          "type": "STRING",
+          "description": "Ano escolar",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "rede",
+          "type": "STRING",
+          "description": "Dependência administrativa da escola",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "presenca",
+          "type": "STRING",
+          "description": "Indicador de presença na prova de língua portuguesa",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "preenchimento_caderno",
+          "type": "STRING",
+          "description": "Indicador de preenchimento da prova de língua portuguesa",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "alfabetizado",
+          "type": "STRING",
+          "description": "Indica se o aluno, mediante o resultado da avaliação estadual, é considerado alfabetizado",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proficiencia",
+          "type": "FLOAT",
+          "description": "Proficiência do aluno em língua portuguesa calculada na escala equalizada com o SAEB",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "peso_aluno",
+          "type": "FLOAT",
+          "description": "Peso do aluno na prova de língua portuguesa",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.municipio",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 36411,
+      "bytes_logicos_metadados": 3210237,
+      "criada_em": "2026-12-08T01:04:06.140000+00:00",
+      "modificada_em": "2026-12-08T01:04:08.574000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "ano",
+          "type": "INTEGER",
+          "description": "Ano de aplicação da avaliação estadual",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "id_municipio",
+          "type": "STRING",
+          "description": "ID Município",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "serie",
+          "type": "STRING",
+          "description": "Ano escolar",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "rede",
+          "type": "STRING",
+          "description": "Rede de ensino",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "taxa_alfabetizacao",
+          "type": "FLOAT",
+          "description": "Percentual dos alunos avaliados no município que foram considerados, mediante o resultado da avaliação estadual, como alfabetizados",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "media_portugues",
+          "type": "FLOAT",
+          "description": "Média ponderada do município na avaliação estadual na disciplina Língua Portuguesa (LP) equalizada com o SAEB",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_0",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 0 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_1",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 1 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_2",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 2 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_3",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 3 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_4",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 4 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_5",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 5 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_6",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 6 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_7",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 7 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_8",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados no município que foram alocados no nível de desempenho 8 na avaliação estadual de Lingua Portuguesa (LP)",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.uf",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 80,
+      "bytes_logicos_metadados": 8480,
+      "criada_em": "2026-12-08T01:14:14.860000+00:00",
+      "modificada_em": "2026-12-08T01:14:17.356000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "ano",
+          "type": "INTEGER",
+          "description": "Ano de aplicação da avaliação estadual",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "sigla_uf",
+          "type": "STRING",
+          "description": "Sigla da unidade da federação",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "serie",
+          "type": "STRING",
+          "description": "Ano escolar",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "rede",
+          "type": "STRING",
+          "description": "Rede de ensino avaliada para construção do resultado",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "taxa_alfabetizacao",
+          "type": "FLOAT",
+          "description": "Percentual dos alunos avaliados no estado que foram considerados, mediante o resultado da avaliação estadual, como alfabetizados",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "media_portugues",
+          "type": "FLOAT",
+          "description": "Média ponderada do estado na avaliação estadual na disciplina Língua Portuguesa equalizada com o SAEB",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_0",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 0",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_1",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 1",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_2",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 2",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_3",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 3",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_4",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 4",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_5",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 5",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_6",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 6",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_7",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 7",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "proporcao_aluno_nivel_8",
+          "type": "FLOAT",
+          "description": "Percentual de alunos avaliados na UF que foram alocados no nível de desempenho 8",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_brasil",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 3,
+      "bytes_logicos_metadados": 270,
+      "criada_em": "2026-03-24T14:32:03.909000+00:00",
+      "modificada_em": "2026-03-24T14:32:06.062000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "ano",
+          "type": "INTEGER",
+          "description": "Ano da avaliação",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "rede",
+          "type": "STRING",
+          "description": "Rede de ensino",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "taxa_alfabetizacao",
+          "type": "FLOAT",
+          "description": "Percentual dos alunos avaliados no estado que foram considerados, mediante o resultado da avaliação estadual, como alfabetizados",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2024",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2024",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2025",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2025",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2026",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2026",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2027",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2027",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2028",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2028",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2029",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2029",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2030",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2030",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "percentual_participacao",
+          "type": "FLOAT",
+          "description": "Percentual de participação no estado",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_uf",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 81,
+      "bytes_logicos_metadados": 7374,
+      "criada_em": "2026-03-24T14:32:03.374000+00:00",
+      "modificada_em": "2026-03-24T14:32:05.261000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "ano",
+          "type": "INTEGER",
+          "description": "Ano da avaliação",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "sigla_uf",
+          "type": "STRING",
+          "description": "Sigla da unidade da federação",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "rede",
+          "type": "STRING",
+          "description": "Rede de ensino",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "taxa_alfabetizacao",
+          "type": "FLOAT",
+          "description": "Percentual dos alunos avaliados no estado que foram considerados, mediante o resultado da avaliação estadual, como alfabetizados",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2024",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2024",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2025",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2025",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2026",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2026",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2027",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2027",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2028",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2028",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2029",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2029",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2030",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2030",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "percentual_participacao",
+          "type": "FLOAT",
+          "description": "Percentual de participação no estado",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_municipio",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 10704,
+      "bytes_logicos_metadados": 1151232,
+      "criada_em": "2026-01-14T14:24:47.750000+00:00",
+      "modificada_em": "2026-01-14T14:24:49.565000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "ano",
+          "type": "INTEGER",
+          "description": "Ano da avaliação",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "id_municipio",
+          "type": "STRING",
+          "description": "ID município de 7 dígitos",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "rede",
+          "type": "STRING",
+          "description": "Rede de ensino",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "taxa_alfabetizacao",
+          "type": "FLOAT",
+          "description": "Taxa de alfabetização",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2024",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2024",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2025",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2025",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2026",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2026",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2027",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2027",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2028",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2028",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2029",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2029",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "meta_alfabetizacao_2030",
+          "type": "FLOAT",
+          "description": "Meta de alfabetização no ano de 2030",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "nivel_alfabetizacao",
+          "type": "INTEGER",
+          "description": "Nível de alfabetização",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "percentual_participacao",
+          "type": "FLOAT",
+          "description": "Percentual de participação no município",
+          "mode": "NULLABLE"
+        }
+      ]
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.dicionario",
+      "tipo": "TABLE",
+      "localizacao": "US",
+      "linhas_metadados": 27,
+      "bytes_logicos_metadados": 1174,
+      "criada_em": "2026-01-14T14:25:32.220000+00:00",
+      "modificada_em": "2026-01-14T14:25:34.055000+00:00",
+      "particionamento_temporal": null,
+      "particionamento_intervalo": null,
+      "clustering": null,
+      "schema": [
+        {
+          "name": "id_tabela",
+          "type": "STRING",
+          "description": "Nome da tabela",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "nome_coluna",
+          "type": "STRING",
+          "description": "Nome da coluna",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "chave",
+          "type": "STRING",
+          "description": "Código ou identificador da categoria",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "cobertura_temporal",
+          "type": "STRING",
+          "description": "Cobertura temporal",
+          "mode": "NULLABLE"
+        },
+        {
+          "name": "valor",
+          "type": "STRING",
+          "description": "Descrição correspondente à chave",
+          "mode": "NULLABLE"
+        }
+      ]
     }
-  ]
+  ],
+  "erros": []
 }

@@ -1,12 +1,12 @@
 # Continuidade da execução
 
-Atualizado em: **30/12/2026**. Fase atual: **T02 concluída e login realizado; T03 bloqueada por permissão no projeto GCP**.
+Atualizado em: **30/12/2026**. Fase atual: **T02 e T03 concluídas; próxima tarefa técnica: T04 — contratos, chaves e recortes**.
 
 ## Decisões confirmadas
 
 - Projeto individual, disponibilidade de 3–4 horas por dia.
 - Nuvem escolhida no plano: GCP, pela fonte no BigQuery e concentração dos componentes em um provedor.
-- Fonte indicada por Matheus: `basedosdados.br_inep_avaliacao_alfabetizacao.uf`. Projeto selecionado no console: `feisty-reef-515514-g2`, ativo e visível para a conta autenticada; primeiro acesso BigQuery recusado por falta de `serviceusage.services.use`. Billing, localização e esquemas ainda não verificados. Detalhes em `docs/FONTE_DADOS.md`.
+- Fonte pública verificada: `basedosdados.br_inep_avaliacao_alfabetizacao`, localização `US`, sete tabelas acessíveis. Projeto próprio de execução: `tc-alfabetizacao-f2-3665b2`, API BigQuery habilitada e faturamento desvinculado. O projeto `feisty-reef-515514-g2` apenas veio no link e não é usado na execução.
 - Esforço base: 60 horas; descanso em 31/12 e 01/01.
 - Fechamento técnico em 14/01, envio previsto em 17/01 e prazo oficial em **19/01/2027 às 23:59**, informado por Matheus.
 - Entrega centralizada em repositório **público no GitHub**, com README como índice e release pública final `v1.0.0` contendo os artefatos de entrega, incluindo vídeo e snapshot Gold. Links acessíveis sem login e testados em janela anônima. A pipeline será executada no GCP.
@@ -36,16 +36,24 @@ Atualizado em: **30/12/2026**. Fase atual: **T02 concluída e login realizado; T
 - [x] Matheus concluiu o login Google; verificador confirmou credenciais ADC carregáveis.
 - [x] Confirmar projeto ativo via Cloud Resource Manager e tentar leitura de metadados BigQuery.
 - [x] Persistir o erro de permissão do primeiro inventário sem incluir credenciais ou dados pessoais.
+- [x] Confirmar com Matheus que o projeto anterior apenas veio no link.
+- [x] Criar e configurar projeto próprio, sem vínculo de faturamento, com acesso à fonte verificado.
+- [x] Concluir os metadados das sete tabelas e medir 427.814.743 bytes lógicos na fonte.
+- [x] Executar seis perfis de contagem por ano, após dry run e com limite de 64 MiB por consulta.
+- [x] Ler as 27 entradas do dicionário oficial e documentar cobertura temporal e diferenças entre tabelas.
+- [x] Concluir T03 antecipadamente, com evidências e IDs dos jobs.
 
-## Próxima ação técnica: projeto/permissão → T03
+## Próxima ação técnica: T04
 
-1. Matheus confirma se `feisty-reef-515514-g2` é seu projeto ou apenas o projeto que veio no link da fonte. A pergunta está pendente nesta conversa.
-2. Se for o projeto correto, um administrador concede `roles/serviceusage.serviceUsageConsumer` à conta do login; se for outro projeto, atualizar `.env` e o projeto de quota para um projeto próprio autorizado. Nenhum papel IAM foi alterado pelo assistente.
-3. Repetir `python scripts/inventariar_fonte.py` e concluir T03; nenhuma transformação antes de conhecer os esquemas reais.
-4. Conferir configurações de região/localização a partir do inventário e atualizar o status com as evidências.
+1. Abrir `docs/INVENTARIO_FONTE.md`, `evidencias/inventario_fonte.json` e `evidencias/perfil_fonte.json`.
+2. Definir e verificar grãos e chaves de alunos, resultados e metas, preservando identificadores textuais.
+3. Conferir os valores reais de rede/série e a interpretação de ano-base/ano-alvo; não assumir que todas as tabelas têm a mesma cobertura temporal.
+4. Definir recorte de execução, relação município–UF e regras de comparação temporal, antes das transformações.
 5. T01 administrativa permanece pendente: confirmar o fuso de 19/01 às 23:59 e eventual exigência institucional de registrar o link GitHub.
 
-T03, prevista originalmente para 02/01, foi iniciada com um script de metadados e está bloqueada. A tentativa gerou `evidencias/inventario_fonte.json` com `metadados_completos=false` e erro `Forbidden`. Nenhum esquema foi obtido, nenhum job SQL foi criado e nenhuma linha de dados foi lida. O login já está concluído; falta resolver o projeto consumidor/permissão.
+T03, prevista originalmente para 02/01, foi concluída em 30/12. O inventário tem `metadados_completos=true`, e o perfil tem `perfil_completo=true`. Os seis jobs de contagem processaram 49.104.560 bytes no total. Foram lidas 27 linhas de dicionário e exportados zero microdados individuais. O primeiro bloqueio de permissão foi resolvido com o projeto próprio; a evidência anterior permanece no histórico Git.
+
+Achados para T04: alunos/municípios cobrem 2023–2025; resultados UF apenas 2025; metas municipais têm registros `ano` em 2023–2024 e colunas-alvo 2024–2030. Definir a semântica temporal antes do join. Redes `5` e `6` têm composições diferentes no dicionário.
 
 Para retomar em conversa: **“Vamos executar a próxima tarefa da Fase 2 conforme o STATUS.md.”**
 
@@ -54,9 +62,8 @@ Para retomar em conversa: **“Vamos executar a próxima tarefa da Fase 2 confor
 | Pendência | Resolver em | Observação |
 |---|---|---|
 | Fuso de referência e registro institucional do link | T01 | Prazo de 19/01 às 23:59 informado por Matheus; entrega GitHub definida, formalidade adicional a conferir |
-| Projeto de execução e permissão de consumo/quota | Antes de concluir T03 | Login concluído; falta `serviceusage.services.use` em feisty-reef-515514-g2; confirmar projeto com Matheus |
-| Cobertura, nomes de colunas e localização da fonte | T03–T04 | Link da tabela UF registrado; inventário real das sete tabelas ainda pendente |
-| Limite monetário, billing e permissões de execução GCP | T05–T06 | Definir após confirmar projeto próprio e antes de provisionar ou executar carga |
+| Contratos de dados, grãos, chaves e recortes | T04 | Metadados, anos e dicionário disponíveis; validar unicidade e relações antes das transformações |
+| Limite monetário, billing e infraestrutura de execução | T05–T06 | Projeto próprio sem faturamento criado; orçamento e eventual vínculo de billing precedem serviços da pipeline completa |
 | Canal de notificação de Matheus | T20 | Escolher e demonstrar recebimento da falha |
 
 ## Registro de sessões
@@ -71,5 +78,7 @@ Para retomar em conversa: **“Vamos executar a próxima tarefa da Fase 2 confor
 | 30/12/2026 | Repositório público criado e estrutura inicial preparada | URL do repositório, README e arquivos de configuração | Concluir ambiente Python isolado, Git e CLI GCP em T02 |
 | 30/12/2026 | T02 concluída: ambiente, Git local, ferramentas e dependências verificados | docs/AMBIENTE.md e evidencias/ambiente_local.json | Matheus conclui login Google para liberar T03 |
 | 30/12/2026 | Login concluído, projeto ativo confirmado e inventário bloqueado por falta de permissão | evidencias/inventario_fonte.json e docs/AMBIENTE.md | Matheus confirma projeto próprio e resolve permissão de consumo/quota |
+| 30/12/2026 | Matheus confirmou que o projeto anterior veio no link; criado projeto próprio sem faturamento | evidencias/projeto_gcp.json | Concluir inventário pela API BigQuery |
+| 30/12/2026 | T03 concluída: sete esquemas, volumes, anos, dicionário e seis jobs de perfil | docs/INVENTARIO_FONTE.md e evidencias/perfil_fonte.json | T04: validar grãos, chaves e recortes |
 
-Nenhum recurso cloud foi provisionado, nenhum dado da fonte foi carregado e a release final ainda não foi publicada. T02 está `Concluída`; T03 está `Bloqueada` por permissão/projeto de consumo, com login Google concluído. T01 conserva a pendência administrativa, e as demais tarefas permanecem `A fazer` até o respectivo critério ser verificado.
+Foi criado o projeto cloud e habilitada a API BigQuery; foram executados apenas metadados e perfis de exploração. A pipeline batch/streaming e as camadas Bronze/Silver/Gold ainda não foram materializadas. T02 e T03 estão `Concluída`; T04 é a próxima tarefa técnica. T01 conserva a pendência administrativa. A release final continua planejada para 17/01.

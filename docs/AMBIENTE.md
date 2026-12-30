@@ -43,7 +43,7 @@ python -m pip check
 python scripts/verificar_ambiente.py
 ```
 
-Se `.env` já existir, preserve seus valores em vez de sobrescrevê-lo. O projeto de execução inicial é `feisty-reef-515514-g2`; a fonte pertence a `basedosdados`. Confira as configurações antes de usar outro projeto. Região, localização do BigQuery, buckets e datasets de saída continuam pendentes até o inventário e o provisionamento.
+Se `.env` já existir, preserve seus valores em vez de sobrescrevê-lo. Antes de verificar ou autenticar, preencha `GCP_PROJECT_ID` com um projeto próprio. No ambiente de Matheus foi configurado `tc-alfabetizacao-f2-3665b2`. A fonte pertence a `basedosdados` e está em `US`, valor já preenchido no exemplo. Região de compute, buckets e datasets de saída continuam pendentes até o provisionamento.
 
 Neste computador foi usado `virtualenv` para criar `.venv` a partir de um runtime Python embutido já existente. A reprodução em outro clone não depende do diretório da Fase 1: use a instalação convencional de Python descrita acima.
 
@@ -65,24 +65,30 @@ Depois do login, na mesma janela ou após reativar o ambiente:
 python scripts/verificar_ambiente.py --exigir-autenticacao
 ```
 
-Esse modo exige um arquivo ADC carregável e retorna erro se ele estiver ausente ou inválido. Isso ainda não prova acesso à fonte nem billing habilitado; T03 validará a leitura de metadados, e T05–T06 validarão os requisitos de execução cloud. Nenhum recurso é provisionado pelos scripts de preparação.
+Esse modo exige um arquivo ADC carregável e retorna erro se ele estiver ausente ou inválido. O verificador local não comprova acesso à fonte nem billing habilitado. Neste ambiente, T03 já comprovou o acesso por metadados e consultas de perfil; T05–T06 validarão os requisitos da pipeline completa. Nenhum recurso é provisionado pelos scripts de preparação.
 
-## Situação do primeiro acesso
+## Resolução do primeiro acesso e projeto próprio
 
 Matheus concluiu o login em 30/12/2026. O projeto `feisty-reef-515514-g2` está ativo e pode ser visualizado pela conta autenticada. Porém, a primeira leitura de metadados BigQuery retornou `Forbidden`: falta `serviceusage.services.use` para utilizar esse projeto como consumidor/quota. A consulta à política IAM também foi recusada; nenhuma permissão foi modificada.
 
-Confirmar se esse é o projeto que Matheus controla. Se for o projeto correto, um administrador precisa conceder `roles/serviceusage.serviceUsageConsumer` à conta autenticada, ou uma permissão equivalente já prevista pela política da organização. Se o projeto apenas veio no link da fonte, configurar em `.env` um projeto próprio com as permissões necessárias. Isso não altera o projeto público de origem `basedosdados`.
+Matheus confirmou que o projeto apenas veio no link. Foi criado o projeto dedicado `tc-alfabetizacao-f2-3665b2`, sem conta de faturamento vinculada, e habilitada a API BigQuery. O projeto da CLI, o projeto de quota das ADC e o `.env` passaram a apontar para esse projeto próprio. A conta tem papel de proprietário no projeto criado; nenhum acesso do projeto antigo foi alterado. Após a propagação das permissões, a leitura da fonte foi bem-sucedida.
 
-Depois do ajuste e da propagação, atualizar o projeto de quota e repetir o inventário:
+Para repetir no ambiente de Matheus:
 
 ```powershell
 . .\scripts\ativar_ambiente.ps1
-# Substitua abaixo se o projeto de execucao for outro.
-gcloud auth application-default set-quota-project feisty-reef-515514-g2
+gcloud auth application-default set-quota-project tc-alfabetizacao-f2-3665b2
 python scripts/inventariar_fonte.py
+python scripts/perfilar_fonte.py --executar
 ```
 
 O inventário usa apenas as APIs de metadados; não cria jobs SQL nem lê linhas de microdados. Ele persiste o resultado, inclusive falhas de acesso, e retorna erro quando o inventário estiver incompleto.
+
+O perfilamento é separado: seis agregações SQL de contagem por ano, cada uma com dry run e limite de 64 MiB, mais a leitura das 27 entradas do dicionário oficial. Os jobs processaram 49.104.560 bytes ao todo, sem exportação de microdados individuais. Os campos de bytes faturáveis reportados pelo BigQuery são unidades de consumo, não comprovantes de cobrança monetária. O projeto continua com `billingEnabled=false`.
+
+Para estimar sem executar consultas, use `python scripts/perfilar_fonte.py --output evidencias/perfil_estimativa.json`. O modo sem `--executar` faz apenas dry run e grava um arquivo separado da evidência executada.
+
+O sandbox atende a esta exploração inicial. A pipeline completa requer avaliar as limitações do sandbox e o faturamento necessário para Cloud Run/Pub/Sub e outros serviços; essa decisão será tomada com orçamento definido em T05, antes da infraestrutura de T06.
 
 ## Referências
 
@@ -92,5 +98,6 @@ O inventário usa apenas as APIs de metadados; não cria jobs SQL nem lê linhas
 - [Autorização gcloud e opção update-adc](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login).
 - [ADC para desenvolvimento local](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment).
 - [Diagnóstico de ADC e permissão Service Usage Consumer](https://docs.cloud.google.com/docs/authentication/troubleshoot-adc).
+- [BigQuery sandbox e limitações](https://docs.cloud.google.com/bigquery/docs/sandbox).
 
 Referências consultadas em 30/12/2026.

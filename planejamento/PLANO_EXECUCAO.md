@@ -12,7 +12,7 @@ Responsável: Matheus, com apoio do assistente na implementação, análise e re
 - Desenvolvimento e validação técnica concluídos até **14/01**; documentação e vídeo entre **15 e 17/01**.
 - Trabalho individual, uma tarefa principal por vez. Documentação, métricas e evidências acompanham cada etapa.
 
-Este é um plano de execução, não uma promessa de nota ou orçamento financeiro. O recorte dos dados depende do inventário da fonte. Custos e limites monetários serão definidos antes de executar cargas; não foram provisionados recursos nesta preparação.
+Este é um plano de execução, não uma promessa de nota ou orçamento financeiro. O recorte dos dados será fechado em T04 a partir do inventário concluído. Custos e limites monetários serão definidos antes da infraestrutura de cargas; a exploração inicial usa projeto próprio sem vínculo de faturamento, com API BigQuery habilitada e consultas limitadas por bytes.
 
 ## Resultado esperado
 
@@ -56,7 +56,7 @@ Referência: PDF, páginas 12–13. A apresentação tem o mesmo peso individual
 
 **Nuvem escolhida para o plano: GCP.** A fonte já é oferecida no BigQuery pelo enunciado. Concentrar execução, armazenamento e mensageria nessa nuvem reduz integrações entre provedores. A escolha do acesso nativo ou de arquivos será fechada em T05 após medir volume, disponibilidade e localização da fonte em T03.
 
-Matheus forneceu o link de `basedosdados.br_inep_avaliacao_alfabetizacao.uf`, com `feisty-reef-515514-g2` selecionado como projeto no console. Fonte e contexto de execução são identificadores distintos. Ver [registro da fonte](../docs/FONTE_DADOS.md); permissões, billing, localização e esquemas ainda serão verificados.
+Matheus forneceu o link de `basedosdados.br_inep_avaliacao_alfabetizacao.uf` e confirmou que `feisty-reef-515514-g2` apenas veio no endereço. Foi criado o projeto próprio `tc-alfabetizacao-f2-3665b2`, sem vínculo de faturamento, com acesso à fonte verificado. As sete tabelas estão em `US`. Ver [registro da fonte](../docs/FONTE_DADOS.md) e [inventário concluído](../docs/INVENTARIO_FONTE.md).
 
 | Função | Desenho planejado | Decisão a verificar na execução |
 |---|---|---|
@@ -71,7 +71,7 @@ Matheus forneceu o link de `basedosdados.br_inep_avaliacao_alfabetizacao.uf`, co
 | Alertas | Cloud Monitoring e canal de notificação de Matheus | Disparar falha controlada e medir tempo de recebimento |
 | Apoio ao deploy | Artifact Registry e Cloud Build quando necessários | Incluir armazenamento de imagens e builds na apuração de custo |
 
-SQL fará as transformações principais; o código de apoio será pequeno. T02 foi concluída em 30/12/2026: `.venv` isolada com Python 3.13.7, Git 2.56.1.windows.2 e Google Cloud CLI 596.0.2 verificados, pasta local conectada ao histórico `main`, dependências fixadas e configuração de exemplo preparada. Matheus concluiu o login Google; T03 aguarda confirmação do projeto e permissão `serviceusage.services.use` após a primeira tentativa ter sido recusada pela API. Ver [ambiente](../docs/AMBIENTE.md), [evidência local](../evidencias/ambiente_local.json) e [tentativa de inventário](../evidencias/inventario_fonte.json).
+SQL fará as transformações principais; o código de apoio será pequeno. T02 e T03 foram concluídas em 30/12/2026: ambiente local preparado, login Google concluído, projeto próprio configurado e sete tabelas inventariadas. O bloqueio inicial no projeto do link foi resolvido. Ver [ambiente](../docs/AMBIENTE.md), [inventário](../docs/INVENTARIO_FONTE.md) e [evidência de perfilamento](../evidencias/perfil_fonte.json). A pipeline ainda será implementada.
 
 ```mermaid
 flowchart TD
@@ -220,7 +220,7 @@ Matheus realiza login, habilita billing conforme o limite definido, configura se
 
 Decisão registrada em 30/12/2026: todos os materiais de entrega serão encontrados a partir do repositório GitHub da Fase 2. A execução técnica da pipeline permanece no GCP, conforme o requisito de execução real em nuvem do PDF.
 
-- Repositório **público criado em 30/12/2026**: [matheuslima-code/tech-challenge-fase2-alfabetizacao](https://github.com/matheuslima-code/tech-challenge-fase2-alfabetizacao), branch `main`. Os avaliadores acessarão o repositório por link público, sem login ou convite. A preparação local T02 e o login Google foram concluídos; T03 aguarda definição do projeto de trabalho e ajuste de permissão de consumo/quota.
+- Repositório **público criado em 30/12/2026**: [matheuslima-code/tech-challenge-fase2-alfabetizacao](https://github.com/matheuslima-code/tech-challenge-fase2-alfabetizacao), branch `main`. Os avaliadores acessarão o repositório por link público, sem login ou convite. T02 e T03 estão concluídas; a próxima tarefa técnica é T04.
 - Versionar código, SQL, dependências, configuração de exemplo, plano, decisões, custos, roteiro e evidências pequenas. O README será o índice com instruções de reprodução e links para cada critério de avaliação.
 - Em T25, preservar a Gold oficial também como artefato de entrega da release, com esquema, contagem, checksum e instrução de obtenção; manter a cópia de trabalho no GCP para a Fase 3. Dimensionar os arquivos antes de publicar.
 - Em T32, anexar o vídeo executivo ao pacote de release e inserir no README um link direto, testado, para o arquivo. A release pode permanecer em rascunho durante a preparação; o teste final de acesso ocorre após a publicação.
@@ -294,4 +294,4 @@ Checklist de entrega:
 - [x] Prazo de 19/01/2027 às 23:59 informado por Matheus.
 - [ ] Fuso de referência e eventual registro institucional do link foram conferidos e o comprovante, quando exigido, foi guardado.
 
-Situação em 30/12/2026: T02 e login Google concluídos; T01 tem a conferência administrativa do fuso e eventual registro institucional do link ainda pendente. Próximo passo técnico: confirmar o projeto de execução e resolver a permissão de consumo/quota para liberar T03, sem implementar transformações antes de conhecer os esquemas reais.
+Situação em 30/12/2026: T02 e T03 concluídas, com projeto próprio sem faturamento, sete esquemas, cobertura por ano, dicionário e consumo de perfilamento medido. T01 tem a conferência administrativa do fuso e eventual registro institucional do link ainda pendente. Próximo passo técnico: T04, definir os grãos, chaves, recortes e comparações temporais antes das transformações.

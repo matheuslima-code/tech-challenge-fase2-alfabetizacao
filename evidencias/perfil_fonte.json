@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "perfilado_em_utc": "2026-12-30T18:13:37.994689+00:00",
+  "projeto_cliente": "tc-alfabetizacao-f2-3665b2",
+  "localizacao": "US",
+  "modo": "executado",
+  "max_bytes_por_consulta": 67108864,
+  "perfil_completo": true,
+  "consultas_sql_executadas": 6,
+  "bytes_processados_total": 49104560,
+  "microdados_individuais_exportados": 0,
+  "perfis": [
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.alunos",
+      "sql": "SELECT ano, COUNT(*) AS quantidade_registros FROM `basedosdados.br_inep_avaliacao_alfabetizacao.alunos` GROUP BY ano ORDER BY ano",
+      "max_bytes": 67108864,
+      "bytes_estimados_dry_run": 48726328,
+      "anos_e_contagens": [
+        {
+          "ano": 2023,
+          "quantidade_registros": 1747439
+        },
+        {
+          "ano": 2024,
+          "quantidade_registros": 2120560
+        },
+        {
+          "ano": 2025,
+          "quantidade_registros": 2222792
+        }
+      ],
+      "job_id": "c8c46744-5100-4c04-987b-803bf107ec16",
+      "bytes_processados": 48726328,
+      "bytes_faturaveis_reportados": 49283072,
+      "cache_hit": false,
+      "inicio_utc": "2026-12-30T18:13:24.307000+00:00",
+      "fim_utc": "2026-12-30T18:13:24.736000+00:00"
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.municipio",
+      "sql": "SELECT ano, COUNT(*) AS quantidade_registros FROM `basedosdados.br_inep_avaliacao_alfabetizacao.municipio` GROUP BY ano ORDER BY ano",
+      "max_bytes": 67108864,
+      "bytes_estimados_dry_run": 291288,
+      "anos_e_contagens": [
+        {
+          "ano": 2023,
+          "quantidade_registros": 11547
+        },
+        {
+          "ano": 2024,
+          "quantidade_registros": 12448
+        },
+        {
+          "ano": 2025,
+          "quantidade_registros": 12416
+        }
+      ],
+      "job_id": "9378e695-48b5-48ef-a7bf-178b36472b0e",
+      "bytes_processados": 291288,
+      "bytes_faturaveis_reportados": 10485760,
+      "cache_hit": false,
+      "inicio_utc": "2026-12-30T18:13:26.535000+00:00",
+      "fim_utc": "2026-12-30T18:13:26.761000+00:00"
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.uf",
+      "sql": "SELECT ano, COUNT(*) AS quantidade_registros FROM `basedosdados.br_inep_avaliacao_alfabetizacao.uf` GROUP BY ano ORDER BY ano",
+      "max_bytes": 67108864,
+      "bytes_estimados_dry_run": 640,
+      "anos_e_contagens": [
+        {
+          "ano": 2025,
+          "quantidade_registros": 80
+        }
+      ],
+      "job_id": "c6a29a16-a3e0-4d14-9a3a-bea39c755a82",
+      "bytes_processados": 640,
+      "bytes_faturaveis_reportados": 10485760,
+      "cache_hit": false,
+      "inicio_utc": "2026-12-30T18:13:28.551000+00:00",
+      "fim_utc": "2026-12-30T18:13:28.760000+00:00"
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_brasil",
+      "sql": "SELECT ano, COUNT(*) AS quantidade_registros FROM `basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_brasil` GROUP BY ano ORDER BY ano",
+      "max_bytes": 67108864,
+      "bytes_estimados_dry_run": 24,
+      "anos_e_contagens": [
+        {
+          "ano": 2023,
+          "quantidade_registros": 1
+        },
+        {
+          "ano": 2024,
+          "quantidade_registros": 1
+        },
+        {
+          "ano": 2025,
+          "quantidade_registros": 1
+        }
+      ],
+      "job_id": "7b0ef5e9-3b31-41a5-9b93-8529f5e4f3a3",
+      "bytes_processados": 24,
+      "bytes_faturaveis_reportados": 10485760,
+      "cache_hit": false,
+      "inicio_utc": "2026-12-30T18:13:30.476000+00:00",
+      "fim_utc": "2026-12-30T18:13:30.695000+00:00"
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_uf",
+      "sql": "SELECT ano, COUNT(*) AS quantidade_registros FROM `basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_uf` GROUP BY ano ORDER BY ano",
+      "max_bytes": 67108864,
+      "bytes_estimados_dry_run": 648,
+      "anos_e_contagens": [
+        {
+          "ano": 2023,
+          "quantidade_registros": 27
+        },
+        {
+          "ano": 2024,
+          "quantidade_registros": 27
+        },
+        {
+          "ano": 2025,
+          "quantidade_registros": 27
+        }
+      ],
+      "job_id": "7ccbb275-ce90-4e28-95c4-eea0467b5fd9",
+      "bytes_processados": 648,
+      "bytes_faturaveis_reportados": 10485760,
+      "cache_hit": false,
+      "inicio_utc": "2026-12-30T18:13:32.426000+00:00",
+      "fim_utc": "2026-12-30T18:13:32.640000+00:00"
+    },
+    {
+      "tabela": "basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_municipio",
+      "sql": "SELECT ano, COUNT(*) AS quantidade_registros FROM `basedosdados.br_inep_avaliacao_alfabetizacao.meta_alfabetizacao_municipio` GROUP BY ano ORDER BY ano",
+      "max_bytes": 67108864,
+      "bytes_estimados_dry_run": 85632,
+      "anos_e_contagens": [
+        {
+          "ano": 2023,
+          "quantidade_registros": 5352
+        },
+        {
+          "ano": 2024,
+          "quantidade_registros": 5352
+        }
+      ],
+      "job_id": "8d27266d-b06b-408b-b676-1915522ccc3b",
+      "bytes_processados": 85632,
+      "bytes_faturaveis_reportados": 10485760,
+      "cache_hit": false,
+      "inicio_utc": "2026-12-30T18:13:34.492000+00:00",
+      "fim_utc": "2026-12-30T18:13:34.693000+00:00"
+    }
+  ],
+  "dicionario": [
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "alfabetizado",
+      "chave": "0",
+      "cobertura_temporal": "(1)",
+      "valor": "Não"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "alfabetizado",
+      "chave": "1",
+      "cobertura_temporal": "(1)",
+      "valor": "Sim"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "preenchimento_caderno",
+      "chave": "0",
+      "cobertura_temporal": "(1)",
+      "valor": "Prova não preenchida"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "preenchimento_caderno",
+      "chave": "1",
+      "cobertura_temporal": "(1)",
+      "valor": "Prova preenchida"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "presenca",
+      "chave": "0",
+      "cobertura_temporal": "(1)",
+      "valor": "Ausente"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "presenca",
+      "chave": "1",
+      "cobertura_temporal": "(1)",
+      "valor": "Presente"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "0",
+      "cobertura_temporal": "(1)",
+      "valor": "Total (Federal, Estadual, Municipal e Privada)"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "0",
+      "cobertura_temporal": "(1)",
+      "valor": "Total (Federal, Estadual, Municipal e Privada)"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "1",
+      "cobertura_temporal": "(1)",
+      "valor": "Federal"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "1",
+      "cobertura_temporal": "(1)",
+      "valor": "Federal"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "rede",
+      "chave": "1",
+      "cobertura_temporal": "(1)",
+      "valor": "Federal"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "rede",
+      "chave": "2",
+      "cobertura_temporal": "(1)",
+      "valor": "Estadual"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "2",
+      "cobertura_temporal": "(1)",
+      "valor": "Estadual"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "2",
+      "cobertura_temporal": "(1)",
+      "valor": "Estadual"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "3",
+      "cobertura_temporal": "(1)",
+      "valor": "Municipal"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "3",
+      "cobertura_temporal": "(1)",
+      "valor": "Municipal"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "rede",
+      "chave": "3",
+      "cobertura_temporal": "(1)",
+      "valor": "Municipal"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "4",
+      "cobertura_temporal": "(1)",
+      "valor": "Privada"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "rede",
+      "chave": "4",
+      "cobertura_temporal": "(1)",
+      "valor": "Privada"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "4",
+      "cobertura_temporal": "(1)",
+      "valor": "Privada"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "5",
+      "cobertura_temporal": "(1)",
+      "valor": "Pública (Estadual e Municipal)"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "5",
+      "cobertura_temporal": "(1)",
+      "valor": "Pública (Estadual e Municipal)"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "rede",
+      "chave": "6",
+      "cobertura_temporal": "(1)",
+      "valor": "Pública (Federal, Estadual e Municipal)"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "rede",
+      "chave": "6",
+      "cobertura_temporal": "(1)",
+      "valor": "Pública (Federal, Estadual e Municipal)"
+    },
+    {
+      "id_tabela": "municipio",
+      "nome_coluna": "serie",
+      "chave": "2",
+      "cobertura_temporal": "(1)",
+      "valor": "2° ano do Ensino Fundamental"
+    },
+    {
+      "id_tabela": "uf",
+      "nome_coluna": "serie",
+      "chave": "2",
+      "cobertura_temporal": "(1)",
+      "valor": "2° ano do Ensino Fundamental"
+    },
+    {
+      "id_tabela": "alunos",
+      "nome_coluna": "serie",
+      "chave": "2",
+      "cobertura_temporal": "(1)",
+      "valor": "2° ano do Ensino Fundamental"
+    }
+  ],
+  "erros": []
+}

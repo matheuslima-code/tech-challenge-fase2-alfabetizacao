@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "registrado_em": "2026-12-30",
+  "projeto_execucao": "tc-alfabetizacao-f2-3665b2",
+  "nome": "Tech Challenge Alfabetizacao",
+  "estado": "ACTIVE",
+  "billing_enabled": false,
+  "api_bigquery_habilitada": true,
+  "projeto_quota_adc": "tc-alfabetizacao-f2-3665b2",
+  "projeto_fonte": "basedosdados",
+  "dataset_fonte": "br_inep_avaliacao_alfabetizacao",
+  "localizacao_fonte": "US",
+  "projeto_contexto_link_original": "feisty-reef-515514-g2",
+  "confirmacao_usuario": "O projeto de contexto apenas veio no link; nao e usado na execucao",
+  "verificacoes_executadas": [
+    "gcloud projects describe",
+    "gcloud services enable bigquery.googleapis.com",
+    "gcloud auth application-default set-quota-project",
+    "gcloud billing projects describe",
+    "Leitura do dataset e das sete tabelas pela API BigQuery",
+    "Seis consultas de perfil com dry run e limite de bytes"
+  ],
+  "infraestrutura_batch_streaming": "ainda nao provisionada"
+}

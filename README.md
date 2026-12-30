@@ -10,7 +10,7 @@ Projeto de uma pipeline híbrida batch/streaming para análise da alfabetizaçã
 
 Comece pelo [plano de execução](planejamento/PLANO_EXECUCAO.md). Acompanhe as atividades no [quadro de tarefas](planejamento/TAREFAS.csv) e registre a continuidade em [status](planejamento/STATUS.md).
 
-A [referência da fonte no BigQuery](docs/FONTE_DADOS.md) registra a tabela `basedosdados.br_inep_avaliacao_alfabetizacao.uf` e o projeto selecionado no console, `feisty-reef-515514-g2`, informados pelo link de Matheus. A validação de acesso e dos esquemas será feita em T03.
+A fonte pública é `basedosdados.br_inep_avaliacao_alfabetizacao`. O projeto próprio de execução é `tc-alfabetizacao-f2-3665b2`, criado sem vínculo de faturamento e com a API BigQuery habilitada. O projeto que veio no link original não é usado na execução. O [inventário concluído](docs/INVENTARIO_FONTE.md) registra as sete tabelas, esquemas, anos, dicionário e volumes medidos.
 
 O planejamento foi preparado a partir do enunciado da Fase 2 disponibilizado pelo curso. Os requisitos e os critérios de avaliação estão mapeados no plano de execução.
 
@@ -41,7 +41,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 python scripts/verificar_ambiente.py
 ```
 
-O login Google foi concluído, e as credenciais ADC foram carregadas. O primeiro acesso BigQuery foi bloqueado por falta de `serviceusage.services.use` no projeto de execução informado. Precisamos confirmar o projeto de trabalho e ajustar essa permissão antes de concluir o inventário; billing e localização dos dados continuam pendentes. A [evidência local](evidencias/ambiente_local.json) distingue ambiente preparado de acesso cloud autorizado.
+O login Google foi concluído, e o acesso à fonte está funcionando pelo projeto próprio. O dataset está na localização `US`. As seis consultas de perfil passaram pelo dry run e pelo limite de 64 MiB por consulta; os resultados e os IDs dos jobs estão em [perfil_fonte.json](evidencias/perfil_fonte.json). A infraestrutura da pipeline e o orçamento de execução serão definidos nas próximas tarefas.
 
 O projeto já contém scripts de ativação, autenticação e verificação do ambiente. Os comandos da pipeline serão documentados à medida que forem implementados e verificados; a pipeline ainda não está implementada.
 
