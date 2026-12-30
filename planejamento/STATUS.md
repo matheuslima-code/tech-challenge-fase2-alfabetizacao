@@ -2,6 +2,8 @@
 
 Atualizado em: **30/12/2026**. Fase atual: **T02 e T03 concluídas; próxima tarefa técnica: T04 — contratos, chaves e recortes**.
 
+O [quadro atualizado](QUADRO_TAREFAS.md) apresenta todas as tarefas. Situação: **2 obrigatórias concluídas, 2 parciais e 30 a fazer**, além de T35–T36 de reserva/prazo. Não há tarefa em execução ativa ou bloqueio técnico aberto nesta revisão. O saldo conservador é **57 horas estimadas**, sem descontar as partes já adiantadas e sem registrar horas reais não medidas.
+
 ## Decisões confirmadas
 
 - Projeto individual, disponibilidade de 3–4 horas por dia.
@@ -45,6 +47,8 @@ Atualizado em: **30/12/2026**. Fase atual: **T02 e T03 concluídas; próxima tar
 
 ## Próxima ação técnica: T04
 
+Previsão mantida: **02/01/2027 — 2 horas estimadas**. T01 administrativa ocupa mais uma hora nessa data; a antecipação de T03 preserva uma hora de folga técnica. Descanso de 31/12 e 01/01 e publicação de 17/01 permanecem no plano.
+
 1. Abrir `docs/INVENTARIO_FONTE.md`, `evidencias/inventario_fonte.json` e `evidencias/perfil_fonte.json`.
 2. Definir e verificar grãos e chaves de alunos, resultados e metas, preservando identificadores textuais.
 3. Conferir os valores reais de rede/série e a interpretação de ano-base/ano-alvo; não assumir que todas as tabelas têm a mesma cobertura temporal.
@@ -80,5 +84,6 @@ Para retomar em conversa: **“Vamos executar a próxima tarefa da Fase 2 confor
 | 30/12/2026 | Login concluído, projeto ativo confirmado e inventário bloqueado por falta de permissão | evidencias/inventario_fonte.json e docs/AMBIENTE.md | Matheus confirma projeto próprio e resolve permissão de consumo/quota |
 | 30/12/2026 | Matheus confirmou que o projeto anterior veio no link; criado projeto próprio sem faturamento | evidencias/projeto_gcp.json | Concluir inventário pela API BigQuery |
 | 30/12/2026 | T03 concluída: sete esquemas, volumes, anos, dicionário e seis jobs de perfil | docs/INVENTARIO_FONTE.md e evidencias/perfil_fonte.json | T04: validar grãos, chaves e recortes |
+| 30/12/2026 | Planejamento revisado com datas reais, evidências e tarefas parciais | QUADRO_TAREFAS.md e TAREFAS.csv | T04 e fechamento administrativo de T01 em 02/01 |
 
-Foi criado o projeto cloud e habilitada a API BigQuery; foram executados apenas metadados e perfis de exploração. A pipeline batch/streaming e as camadas Bronze/Silver/Gold ainda não foram materializadas. T02 e T03 estão `Concluída`; T04 é a próxima tarefa técnica. T01 conserva a pendência administrativa. A release final continua planejada para 17/01.
+Foi criado o projeto cloud e habilitada a API BigQuery; foram executados apenas metadados e perfis de exploração. A pipeline batch/streaming e as camadas Bronze/Silver/Gold ainda não foram materializadas. T02 e T03 estão `Concluída`; T01 e T06 estão `Parcial`, com critérios remanescentes explícitos no CSV. T04 é a próxima tarefa técnica. A parte restante de T06 depende do orçamento e da arquitetura de T05. A release final continua planejada para 17/01.

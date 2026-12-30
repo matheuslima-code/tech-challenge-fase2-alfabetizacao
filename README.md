@@ -6,9 +6,9 @@ Repositório público: [matheuslima-code/tech-challenge-fase2-alfabetizacao](htt
 
 A entrega será centralizada em um repositório **público no GitHub**, com README como índice de código, documentação, evidências, dados de entrega e vídeo. A versão final será identificada por uma release pública `v1.0.0`, com links acessíveis aos avaliadores sem login. A publicação inicial contém o planejamento e a estrutura de desenvolvimento; a release de entrega será publicada após a implementação.
 
-Projeto de uma pipeline híbrida batch/streaming para análise da alfabetização no Brasil, com camadas Bronze, Silver e Gold. A execução será feita no GCP. A pipeline, os recursos de nuvem e as evidências de execução ainda serão construídos.
+Projeto de uma pipeline híbrida batch/streaming para análise da alfabetização no Brasil, com camadas Bronze, Silver e Gold. O ambiente, o projeto GCP e o inventário da fonte estão prontos. A pipeline, o armazenamento das camadas e o processamento em Cloud Run serão construídos nas próximas tarefas.
 
-Comece pelo [plano de execução](planejamento/PLANO_EXECUCAO.md). Acompanhe as atividades no [quadro de tarefas](planejamento/TAREFAS.csv) e registre a continuidade em [status](planejamento/STATUS.md).
+Comece pelo [quadro atualizado de tarefas](planejamento/QUADRO_TAREFAS.md): duas tarefas concluídas, duas parciais e T04 como próxima atividade técnica. O [plano de execução](planejamento/PLANO_EXECUCAO.md) detalha o escopo, o [CSV](planejamento/TAREFAS.csv) contém datas previstas/reais e evidências, e o [status](planejamento/STATUS.md) indica de onde retomar.
 
 A fonte pública é `basedosdados.br_inep_avaliacao_alfabetizacao`. O projeto próprio de execução é `tc-alfabetizacao-f2-3665b2`, criado sem vínculo de faturamento e com a API BigQuery habilitada. O projeto que veio no link original não é usado na execução. O [inventário concluído](docs/INVENTARIO_FONTE.md) registra as sete tabelas, esquemas, anos, dicionário e volumes medidos.
 

@@ -7,7 +7,7 @@ Responsável: Matheus, com apoio do assistente na implementação, análise e re
 - Prazo oficial informado por Matheus: **terça-feira, 19/01/2027, às 23:59**. Horário confirmado por Matheus em 30/12/2026; conferir o fuso de referência e eventual exigência institucional de registrar o link em T01.
 - Entrega centralizada em repositório **público no GitHub**, conforme decisão de Matheus. README como ponto de entrada e release pública `v1.0.0` como versão final de entrega, com links acessíveis sem login.
 - Envio previsto: **17/01/2027**. Reserva para correções: **18 e 19/01**.
-- Disponibilidade confirmada: **3–4 horas por dia**. Planejamento: **60 horas**, sem contar a preparação deste plano ou diferenciais opcionais.
+- Disponibilidade confirmada: **3–4 horas por dia**. Estimativa-base: **60 horas**, sem contar a preparação deste plano ou diferenciais opcionais. T02 e T03 concluídas representam 3 horas dessa estimativa; saldo conservador de **57 horas estimadas**, sem descontar as partes já adiantadas de T01/T06 e sem afirmar tempo real cronometrado.
 - Descanso previsto: **31/12 e 01/01**. Datas e horas seguem America/Manaus. Timestamps técnicos serão armazenados em UTC.
 - Desenvolvimento e validação técnica concluídos até **14/01**; documentação e vídeo entre **15 e 17/01**.
 - Trabalho individual, uma tarefa principal por vez. Documentação, métricas e evidências acompanham cada etapa.
@@ -100,15 +100,15 @@ Referências técnicas consultadas em 30/12/2026: [integração Pub/Sub e Cloud 
 
 ## Calendário diário
 
-As horas são esforço total do dia, sem sobreposição de pessoas. A coluna de saída define o que precisamos poder mostrar ao terminar.
+Revisão de 30/12: T02 e T03 foram concluídas; T01 e T06 estão parciais. O [quadro atualizado](QUADRO_TAREFAS.md) separa previsão e conclusão real. As horas futuras abaixo mantêm a estimativa integral das tarefas ainda abertas, incluindo as parciais. A coluna de saída define o resultado esperado.
 
 | Data | Horas | Tarefas | Saída verificável |
 |---|---:|---|---|
-| 30/12/2026 | 2 | T01–T02 | Escopo validado, prazo conferido e ambiente/repositório preparados |
+| 30/12/2026 | Realizado; sem horas cronometradas | T02 e T03 concluídas; T01/T06 parciais | Ambiente, GitHub público, projeto próprio, acesso e inventário verificados |
 | 31/12/2026 | 0 | Descanso | Sem atividade obrigatória |
 | 01/01/2027 | 0 | Descanso | Sem atividade obrigatória |
-| 02/01 | 4 | T03–T04 | Inventário das sete tabelas e contrato de chaves/recortes |
-| 03/01 | 4 | T05–T06 | Acesso escolhido e primeira execução real no GCP |
+| 02/01 | 3 | T01 e T04 | Fuso/formalidade da entrega conferidos e contrato de chaves/recortes definido; 1 h livre para ajuste |
+| 03/01 | 4 | T05–T06 | Arquitetura/orçamento fechados e infraestrutura restante com armazenamento/job Cloud Run validada |
 | 04/01 | 4 | T07–T08 | Batch completo e histórico Bronze comprovado |
 | 05/01 | 4 | T09–T10 | Silver padronizada e regras de população/ponderação documentadas |
 | 06/01 | 4 | T11–T12 | Joins medidos e qualidade bloqueante demonstrada |
@@ -125,26 +125,27 @@ As horas são esforço total do dia, sem sobreposição de pessoas. A coluna de 
 | 17/01 | 2 | T33–T34 | Revisão final e publicação da release GitHub de entrega |
 | 18/01 | Reserva | T35 | Corrigir eventual bloqueio ou problema de acesso |
 | 19/01 | Reserva | T36 | Prazo oficial às 23:59; confirmar acesso à release e registro do link, se exigido |
-| **Total planejado** | **60** | | **Reserva não incluída nas 60 horas** |
+| **Saldo planejado** | **57** | | **Estimativa-base de 60 h, com 3 h de escopo já concluído; reserva final não incluída** |
 
-Se começarmos depois de 30/12, redistribuir as duas horas iniciais sem consumir silenciosamente a reserva. Qualquer atraso superior a um dia exige revisar a fila ao fim da sessão.
+T03 foi antecipada de 02/01 para 30/12. Das duas horas liberadas em 02/01, uma recebe a pendência administrativa T01 e uma permanece como folga técnica. O restante das datas foi mantido. Qualquer atraso superior a um dia exige revisar a fila ao fim da sessão sem consumir silenciosamente a reserva final.
 
 ## Marcos e dependências
 
-| Marco | Data | Condição para passar |
-|---|---|---|
-| M1 — acesso e cloud | 03/01 | Leitura real da fonte e job real com evidência |
-| M2 — batch analítico | 07/01 | Seis entidades → Bronze → Silver → Gold, com qualidade |
-| M3 — streaming completo | 09/01 | Mensagem → Bronze → Silver/Gold; teste de duplicado e inválido |
-| M4 — operação demonstrável | 12/01 | Falha bloqueada, alerta recebido, métricas e custo medidos |
-| M5 — congelamento técnico | 14/01 | Reprodução em clone limpo e snapshot para próxima fase |
-| M6 — entrega publicada | 17/01 | README, evidências, vídeo e release GitHub com tag e commit identificados |
+| Marco | Data atual | Situação | Condição para passar |
+|---|---|---|---|
+| M1 — acesso à fonte em nuvem | Concluído em 30/12; previsão original 03/01 | Concluído | Leitura das sete tabelas e seis jobs de perfil com evidência; a infraestrutura da pipeline permanece em T06 |
+| Infraestrutura restante — T06 | 03/01 | Parcial | Armazenamento e job Cloud Run, orçamento/requisitos de billing e controles de consumo |
+| M2 — batch analítico | 07/01 | Planejado | Seis entidades → Bronze → Silver → Gold, com qualidade |
+| M3 — streaming completo | 09/01 | Planejado | Mensagem → Bronze → Silver/Gold; teste de duplicado e inválido |
+| M4 — operação demonstrável | 12/01 | Planejado | Falha bloqueada, alerta recebido, métricas e custo medidos |
+| M5 — congelamento técnico | 14/01 | Planejado | Reprodução em clone limpo e snapshot para próxima fase |
+| M6 — entrega publicada | 17/01 | Planejado | README, evidências, vídeo e release GitHub com tag e commit identificados |
 
-Caminho principal: T01/T02 → T03/T04 → T05/T06 → T07/T08 → T09/T10 → T11/T12 → T13/T14 → T15–T18 → T19–T24 → T25–T30 → T31–T34. As dependências específicas estão no CSV. Preparar o esqueleto do README e capturar evidências desde o início reduz retrabalho, sem duplicar as horas de revisão final.
+Caminho técnico restante: T04 → T05/T06 → T07/T08 → T09/T10 → T11/T12 → T13/T14 → T15–T18 → T19–T24 → T25–T30 → T31–T34. T01 tem apenas a conferência administrativa remanescente e bloqueia a publicação final T34, sem bloquear o desenvolvimento. As dependências específicas estão no CSV. Capturar documentação e evidências em cada etapa reduz retrabalho na revisão final.
 
 ## Contratos de dados e uso das entidades
 
-Os nomes abaixo são os do enunciado. A existência e grafia das colunas de negócio, as chaves, os anos e a cobertura serão conferidos em T03; não inventar campos da fonte.
+As sete tabelas, os esquemas e os anos foram conferidos em T03. T04 validará grãos, unicidade de chaves e regras de comparação sem presumir correspondência apenas por nomes de colunas. Os usos analíticos abaixo permanecem como planejamento de implementação.
 
 | Entidade | Uso analítico previsto |
 |---|---|
@@ -203,9 +204,9 @@ Métricas mínimas por execução/etapa: `run_id`, `stage`, início/fim, duraç�
 
 ## Organização de trabalho
 
-O CSV contém 36 itens, dos quais T01–T34 somam 60 horas e T35–T36 são reserva/prazo. Colunas: identificador, etapa, tarefa, prioridade, datas, esforço, dependências, status, responsável e critério de conclusão. Separador `;`, codificação UTF-8.
+O CSV contém 36 itens, dos quais T01–T34 somam 60 horas estimadas e T35–T36 são reserva/prazo. Duas tarefas obrigatórias estão concluídas, duas estão parciais e trinta estão a fazer; o saldo conserva 57 horas de estimativa para as 32 tarefas obrigatórias ainda abertas. Colunas: identificador, etapa, tarefa, prioridade, datas previstas, esforço, dependências, status, responsável, critério de conclusão, início/conclusão reais, evidência e observações. Separador `;`, codificação UTF-8.
 
-Estados: `A fazer`, `Em andamento`, `Bloqueada`, `Concluída`. Usar no máximo uma tarefa `Em andamento`. Não marcar concluída sem evidência do critério de aceite. Nas linhas de reserva, esforço zero significa ausência de alocação antecipada, não que correções levarão zero horas.
+Estados: `A fazer`, `Parcial`, `Em andamento`, `Bloqueada`, `Concluída`. `Parcial` indica entregas comprovadas com critérios remanescentes explícitos, sem afirmar trabalho ativo naquele momento. Usar no máximo uma tarefa `Em andamento`. Não marcar concluída sem evidência do critério de aceite; início/conclusão reais só recebem datas observadas. Nas linhas de reserva, esforço zero significa ausência de alocação antecipada, não que correções levarão zero horas.
 
 Ritual de cada sessão, incluído no esforço diário:
 
